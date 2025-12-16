@@ -1,0 +1,3 @@
+Version check
+Selecting transcript lines in this section will navigate to timestamp in the video
+- [Narrator] Let's do a quick version check of the versions used and applicable for this course. This course uses the following versions, Python 3.10.12, Pandas 1.5.3, Scikit-learn 1.2.2, NumPy 1.23.5, TensorFlow 2.15, Keras 2.15, and a very important one, Transformers 4.35.2. These are the versions that are installed in Google Collaboratory, which is the platform we'll use for demos. However, this course is applicable for any of the following versions. Python more than 3.6. Pandas, more than 1.0. Scikit-learn, more than 1.0. NumPy, more than 1.0. TensorFlow, very important, more than 2.0. Keras, more than 2.0 and Transformers, very important, more than 4.0.

@@ -1,0 +1,3 @@
+Joining the NLP revolution
+Selecting transcript lines in this section will navigate to timestamp in the video
+- Get the most out of AI fast. That's what prompt engineering is about, and that's just what we'll learn in this course. We'll look at ChatGPT, Copilot, Gemini, and Claude. We'll learn how to modify the behavior of generative AI using advanced techniques such as few-shot learning. I'm Ronnie Sheer. I'm a software engineer with over a decade of experience working for companies that lean heavily on artificial intelligence. If you want to be an AI wizard, you're in the right place, so let's get to it.

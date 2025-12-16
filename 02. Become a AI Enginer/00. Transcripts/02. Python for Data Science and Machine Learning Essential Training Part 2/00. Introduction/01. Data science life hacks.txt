@@ -1,0 +1,3 @@
+Data science life hacks
+Selecting transcript lines in this section will navigate to timestamp in the video
+- [Lillian] Ever wanted to be the point person at your company, you know, that person who uses data to make valuable business recommendations and then automates routine work tasks in their sleep? If so, then I'm going to show you how to use machine learning algorithms to give you the insiders' insights that only data scientists have. And once you've seen how these algorithms work, you can start using them to automate almost anything you can think of. I'm Lillian Pierson, and I'm a data and AI growth strategist with nearly three decades of experience working with data. Let's get going on Python for Data Science.

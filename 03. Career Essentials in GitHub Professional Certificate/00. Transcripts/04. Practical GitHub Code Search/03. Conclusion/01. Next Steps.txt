@@ -1,0 +1,15 @@
+Next Steps
+Here are excellent guides, technical articles, and official documentation to help you go even further with GitHub Code Search.
+
+Official Guides and Documentation
+These official resources from GitHub are the best place to start for authoritative information. They cover the fundamentals of the new code search and the broader search ecosystem on the platform.
+
+About GitHub Code Search – The official overview of the new code search capabilities, its scope, and its limitations. A great starting point for understanding what’s possible.
+Searching for information on GitHub – A broader guide that covers searching for more than just code, including issues, pull requests, and users.
+Keyboard shortcuts – A complete list of all keyboard shortcuts available on GitHub, including the search shortcuts (/, s, ?) mentioned in the course.
+ The Technology Behind Search
+For those interested in the engineering that makes code search so fast, these articles from the GitHub Blog offer a look under the hood at the custom search engine, Blackbird, built in Rust.
+
+The technology behind GitHub’s new code search – A deep dive into the architecture of the new search engine. It explains how concepts like sharding and delta encoding allow it to index billions of lines of code.
+Regular Expression Support – Documentation on how to use regular expressions for more complex pattern matching.
+Regular Expressions 101 – A site allowing you to test and learn more about regular expressions.

@@ -1,0 +1,3 @@
+Next steps
+Selecting transcript lines in this section will navigate to timestamp in the video
+- [Scott] I hope you're more comfortable working with disks, partitions and volumes. Being able to work with storage is a good skill to have as a system administrator, and it brings with it some important concepts. There are off course many more things in this space to explore. For a look at some of them, check out our Linux Storage Systems course. As you continue learning and implementing storage systems, don't forget your passwords and remember to test your backups. See you next time.

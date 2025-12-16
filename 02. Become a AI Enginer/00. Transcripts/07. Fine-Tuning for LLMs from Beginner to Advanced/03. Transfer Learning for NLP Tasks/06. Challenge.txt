@@ -1,0 +1,33 @@
+Challenge: Enhancing Translation with Transfer Learning
+FLAN-T5 model, perform transfer learning for a translation task, and evaluate its performance using the BLEU score. Dive in and see how effectively you can adapt a powerful pre-trained model to handle a specific language translation task!
+
+Objective:
+Enhance a translation model using transfer learning with FLAN-T5, and evaluate the performance using the BLEU score.
+
+Steps:
+1. Choose a dataset:
+
+Use the WMT16 English-German dataset, which contains parallel sentences in English and German.
+Download and preprocess the dataset to be ready for model training.
+2. Load pre-trained model:
+
+Load the FLAN-T5 model and tokenizer using Hugging Face's Transformers library.
+Initialize the model for sequence-to-sequence learning tasks.
+3. Prepare data:
+
+Tokenize the dataset using the FLAN-T5 tokenizer.
+Split the data into training and validation sets, ensuring each split has corresponding English-German sentence pairs.
+4. Train the model:
+
+Fine-tune the FLAN-T5 model on the training dataset.
+Configure the training process to freeze some of the pre-trained layers, if necessary, to preserve pre-trained knowledge.
+Monitor training metrics to avoid overfitting.
+5. Evaluate the model:
+
+Generate translations using the fine-tuned model on the validation set.
+Use the BLEU metric to evaluate the performance of your model.
+Compare the generated translations with the reference translations to compute the BLEU score.
+Challenge Guidelines:
+Focus on ensuring the data is properly preprocessed and tokenized.
+Fine-tune the model effectively, considering the constraints of transfer learning.
+Calculate and interpret the BLEU score to measure the quality of your translations.

@@ -1,0 +1,198 @@
+Step-by-Step: Fine-Tuning the Summarization Model
+Introduction:
+In this exercise, we'll fine-tune the T5-small model for summarization using LoRA adapters. We'll break down each step and explain the code snippets in detail to ensure beginners understand how each part fits into the overall process.
+
+Steps:
+Install required libraries:
+
+Install necessary libraries.
+!pip install datasets transformers
+Explanation:
+
+This command installs the datasets and transformers libraries, essential for handling datasets and pre-trained models.
+Load data:
+
+Download and preprocess the dataset.
+from datasets import load_dataset
+
+dataset = load_dataset('cnn_dailymail', '3.0.0')
+small_train_dataset = dataset['train'].shuffle(seed=42).select(range(1000))  # Sample 1000 rows from the train set
+small_validation_dataset = dataset['validation'].shuffle(seed=42).select(range(500))  # Sample 500 rows from the validation set
+Explanation: 
+
+This code uses the load_dataset function to download the CNN/Daily Mail dataset. The select method samples 1000 rows from the training set and 500 rows from the validation set, reducing the dataset size for faster processing.
+
+Initialize model and tokenizer:
+
+Load the pre-trained T5-small model and tokenizer.
+from transformers import TFAutoModelForSeq2SeqLM, AutoTokenizer
+
+model_name = "flan-t5-small"
+tokenizer = AutoTokenizer.from_pretrained(model_name)
+t5_model = TFAutoModelForSeq2SeqLM.from_pretrained(model_name)
+Explanation:
+
+model_name specifies the pre-trained model we want to use, t5-small.
+AutoTokenizer preprocesses the text data.
+TFAutoModelForSeq2SeqLM loads the T5-small model for sequence-to-sequence learning tasks.
+ 
+
+Tokenize data:
+
+Tokenize the dataset and create TensorFlow datasets for training and validation.
+def tokenize_function(examples):
+    inputs = tokenizer(examples['article'], max_length=512, truncation=True, padding='max_length', return_tensors='tf')
+    targets = tokenizer(examples['highlights'], max_length=128, truncation=True, padding='max_length', return_tensors='tf')
+
+    inputs['labels'] = targets['input_ids']
+    inputs['decoder_input_ids'] = targets['input_ids']
+    return inputs
+
+train_dataset = small_train_dataset.map(tokenize_function, batched=True, remove_columns=["id"])
+val_dataset = small_validation_dataset.map(tokenize_function, batched=True, remove_columns=["id"])
+
+def convert_to_tf_dataset(dataset):
+    input_ids = tf.convert_to_tensor(dataset["input_ids"], dtype=tf.int32)
+    attention_mask = tf.convert_to_tensor(dataset["attention_mask"], dtype=tf.int32)
+    decoder_input_ids = tf.convert_to_tensor(dataset["decoder_input_ids"], dtype=tf.int32)
+    labels = tf.convert_to_tensor(dataset["labels"], dtype=tf.int32)
+    return tf.data.Dataset.from_tensor_slices(({"input_ids": input_ids, "attention_mask": attention_mask, "decoder_input_ids": decoder_input_ids}, labels)).batch(32)
+
+train_data = convert_to_tf_dataset(train_dataset)
+val_data = convert_to_tf_dataset(val_dataset)
+Explanation:
+
+tokenize_function tokenizes the articles and summaries, truncating and padding them.
+convert_to_tf_dataset converts the tokenized datasets into TensorFlow datasets, batching them for training and validation.
+ 
+
+Integrate LoRA adapters:
+
+Define and add LoRA adapters to the model’s layers.
+import keras
+from keras.layers import Dense
+from keras.models import Sequential
+from keras.layers import Input
+
+class LoraLayer(keras.layers.Layer):
+    def __init__(self, original_layer, rank=8, num_heads=1, dim=1, trainable=False, **kwargs):
+        original_layer_config = original_layer.get_config()
+        name = original_layer_config["name"]
+        kwargs.pop("name", None)
+        super().__init__(name=name, trainable=trainable, **kwargs)
+        self.rank = rank
+        self.original_layer = original_layer
+        self.original_layer.trainable = False
+        self.A = keras.layers.Dense(units=rank, use_bias=False, trainable=trainable, name=f"lora_A")
+        self.B = keras.layers.Dense(units=dim, use_bias=False, trainable=trainable, name=f"lora_B")
+
+    def call(self, inputs):
+        original_output = self.original_layer(inputs)
+        if self.trainable:
+            lora_output = self.B(self.A(inputs))
+            return original_output + lora_output
+        return original_output
+
+import transformers
+from tf_keras.src.layers.core.dense import Dense as NDense
+
+def replace_dense_with_lora(layer, rank=8):
+    if isinstance(layer, NDense):
+        return LoraLayer(original_layer=layer, rank=rank)
+    return layer
+
+def modify_t5_layers(t5, rank=8):
+    for sub_layer in t5.encoder.submodules:
+        if isinstance(sub_layer, transformers.models.t5.modeling_tf_t5.TFT5Attention):
+            sub_layer.k = replace_dense_with_lora(sub_layer.k, rank)
+            sub_layer.v = replace_dense_with_lora(sub_layer.v, rank)
+            sub_layer.q = replace_dense_with_lora(sub_layer.q, rank)
+            sub_layer.o = replace_dense_with_lora(sub_layer.o, rank)
+    for sub_layer in t5.decoder.submodules:
+        if isinstance(sub_layer, transformers.models.t5.modeling_tf_t5.TFT5Attention):
+            sub_layer.k = replace_dense_with_lora(sub_layer.k, rank)
+            sub_layer.v = replace_dense_with_lora(sub_layer.v, rank)
+            sub_layer.q = replace_dense_with_lora(sub_layer.q, rank)
+            sub_layer.o = replace_dense_with_lora(sub_layer.o, rank)
+    return t5
+
+modified_t5_model = modify_t5_layers(t5_model, rank=4)
+
+for layer in modified_t5_model._flatten_layers():
+    if (layer.__class__.__module__.startswith('tf_keras') or layer.__class__.__module__.startswith('keras')) and not layer.name.startswith("lora"):
+        layer.trainable = False
+    elif layer.name.startswith("lora"):
+        layer.trainable = True
+    elif layer.name == 'shared':
+        layer.trainable = False
+Explanation:
+
+LoraLayer defines a custom Keras layer for the LoRA adapters, using low-rank matrices A and B for efficient fine-tuning.
+replace_dense_with_lora function replaces dense layers with LoRA layers.
+modify_t5_layers modifies the T5 model's layers to include LoRA adapters.
+The for loop sets the training configuration for each layer in the modified model.
+ 
+
+Prepare for training:
+
+Compile and train the model.
+import gc
+from tf_keras import backend as K
+
+def clear_gpu_memory():
+    gc.collect()
+    tf.keras.backend.clear_session()
+    K.clear_session()
+    tf.compat.v1.reset_default_graph()
+
+clear_gpu_memory()
+
+from tf_keras import mixed_precision
+
+mixed_precision.set_global_policy('mixed_float16')
+tf.config.run_functions_eagerly(True)
+modified_t5_model.compile(optimizer='adam', loss=t5_model.hf_compute_loss)
+
+modified_t5_model.fit(train_data, epochs=1, validation_data=val_data)
+Explanation:
+
+clear_gpu_memory clears GPU memory to prevent memory issues.
+mixed_precision.set_global_policy('mixed_float16') enables mixed precision training for performance.
+modified_t5_model.compile compiles the model with the Adam optimizer and a custom loss function.
+modified_t5_model.fit trains the model on the training dataset and evaluates it on the validation dataset.
+ 
+
+Evaluate performance:
+
+Assess the model's performance.
+!pip install rouge_score
+
+from datasets import load_metric
+
+rouge = load_metric("rouge", trust_remote_code=True)
+num_samples = 1000
+
+def generate_summaries(dataset, num_samples):
+    inputs = tokenizer([ex['article'] for ex in dataset.take(num_samples)], return_tensors='tf', padding=True, truncation=True, max_length=512)
+    summaries = modified_t5_model.generate(inputs['input_ids'], attention_mask=inputs['attention_mask'], max_length=128, num_beams=5)
+    decoded_summaries = [tokenizer.decode(g, skip_special_tokens=True, clean_up_tokenization_spaces=False) for g in summaries]
+    return decoded_summaries
+
+val_summaries = [ex['highlights'] for ex in val_dataset.take(num_samples)]
+generated_summaries = generate_summaries(val_dataset, num_samples=num_samples)
+results = rouge.compute(predictions=generated_summaries, references=val_summaries)
+print(results)
+Explanation:
+
+rouge loads the ROUGE evaluation metric.
+generate_summaries generates summaries for the validation dataset.
+results calculates and prints the ROUGE score for the generated summaries compared to the reference summaries.
+Conclusion: 
+By following these steps, you've successfully fine-tuned the T5-small model for summarization using LoRA adapters. This approach leverages pre-trained knowledge and efficient fine-tuning techniques, allowing you to create robust NLP solutions that integrate sentiment analysis, translation, and Q&A capabilities.
+
+ 
+
+
+Previous
+
+Next

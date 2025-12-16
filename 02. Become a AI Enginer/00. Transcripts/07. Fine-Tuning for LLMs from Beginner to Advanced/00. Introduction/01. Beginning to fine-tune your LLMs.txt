@@ -1,0 +1,3 @@
+Beginning to fine-tune your LLMs
+Selecting transcript lines in this section will navigate to timestamp in the video
+- LLMs are great, but only if you can make them work for you. Learning to fine tune LLMs is crucial for creating tailored, high performance AI solutions. In this course, you'll master the art of customizing these models to fit your specific needs. From learning prompt engineering patterns to transfer learning, or even learn fine tuning, this course empowers you to make a significant impact with AI. I am Axel Sirota, and if you are ready to master the art of fine tuning LLMs and make your mark in the world of artificial intelligence, you are in the right place. Let's get started.

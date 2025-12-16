@@ -1,0 +1,16 @@
+Glossary of CI/CD Terms
+Use these terms and definitions below to understand concepts taught in the course.
+
+Transcript Search: Note that you can search for terms directly within the course. To search video text, switch to the Transcripts tab, then press Cmd/Ctrl + F on your keyboard to run a search within the active transcript.
+
+Continuous deployment: The practice of automatically deploying every build to production after it passes automatic tests
+
+Continuous integration: The practice of automatically and frequently building and unit testing an entire application, ideally on every source code check-in
+
+End-to-end (E2E) testing: Tests performed to exercise the full flow of an application in the same way an end user would
+
+Integration testing: Tests performed as application pieces are brought together
+
+Security testing: Tests performed to identify flaws in code and runtime to prevent compromises and data leaks in production
+
+Shift left: Moving testing to as early as possible in the development process

@@ -1,0 +1,18 @@
+What to Know before Starting This Course
+To fully leverage AI, such as Copilot and Excel, a solid grasp of the core functionality of Excel is imperative and essential before embarking on your Copilot journey with this course.
+
+This includes:
+
+Lookup functions like VLOOKUP() or XLOOKUP() 
+Analysis capabilities like PivotTables
+A fundamental understanding of how to manually prepare and analyze data in Excel
+Crucial before you can expect AI to effectively augment these tasks
+Hands-on experience with Excel tables is highly beneficial, as Copilot utilizes them extensively 
+Familiarity with creating and formatting tables using foundational operations, such as sorting and filtering 
+Understanding structured references for data analysis and manipulation 
+A grasp of AI concepts, including natural language querying and machine learning basics, can also refine your interaction with Copilot 
+Familiarizing yourself with how algorithms process information and learn from examples can enhance your use 
+This does not require advanced mathematics; an intuitive understanding is enough, which you can acquire through practical learning 
+There are plenty of resources available for nonexperts to gain this foundational knowledge, including my own LinkedIn Learning course AI-Powered Excel: Mastering Built-In Automation Features: and Michael McDonald's AI in Business Essential Training.  
+
+Copilot is designed to amplify your productivity in Excel by collaborating with your existing skill set. The blend of AI assistance with your human insight can transform how you work. But to make the most of this technology, your Excel and AI basics must be solid first. Remember, AI performs optimally when it compliments human intelligence, rather than replaces it.

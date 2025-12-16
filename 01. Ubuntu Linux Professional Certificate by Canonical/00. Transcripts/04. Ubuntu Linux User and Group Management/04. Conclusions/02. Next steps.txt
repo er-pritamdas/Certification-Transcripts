@@ -1,0 +1,3 @@
+Next steps
+Selecting transcript lines in this section will navigate to timestamp in the video
+- [Scott] That's been a look at managing users and groups on Ubuntu. I encourage you to continue practicing with creating users and groups in different configurations. And maybe try to anticipate some user concerns that might come in. I've forgotten my password. I can't save changes to the file, and so on. And if you're feeling extra adventurous, set up a few virtual machines and explore Kerberos and LDAP in a larger setting. With an understanding of user and group management, you're one step closer to being a well rounded system administrator. Keep learning and practicing. See you next time.

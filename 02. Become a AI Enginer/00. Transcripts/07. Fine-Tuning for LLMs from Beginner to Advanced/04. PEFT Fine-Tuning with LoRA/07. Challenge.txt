@@ -1,0 +1,22 @@
+Challenge: Fine-Tuning FLAN-T5 for Translation
+Introduction: 
+Are you ready to take your skills to the next level? In this challenge, you'll fine-tune the FLAN-T5 model for translation using the WMT16 English-German dataset, leveraging the efficiency of LoRA adapters. This exercise will test your ability to apply advanced techniques in a real-world scenario, enhancing your understanding and capabilities in transfer learning.
+
+Steps:
+1. Load data:
+
+Download and preprocess the WMT16 English-German dataset to prepare it for training.
+2. Initialize model:
+
+Load the pre-trained FLAN-T5 model and tokenizer from Hugging Face's Transformers library.
+3. Integrate LoRA adapters:
+
+Add LoRA adapters to the model’s layers to enable efficient fine-tuning with limited data.
+4. Fine-tune the model:
+
+Train the model on the preprocessed dataset, adjusting only the parameters of the LoRA adapters.
+5. Evaluate performance:
+
+Generate translations and compute the BLEU score to assess the model’s performance.
+Conclusion:
+By completing this challenge, you've learned how to implement LoRA adapters in a large language model to fine-tune it for a specific task. This hands-on experience reinforces your understanding of efficient fine-tuning techniques and prepares you for tackling more complex machine learning projects with limited resources.

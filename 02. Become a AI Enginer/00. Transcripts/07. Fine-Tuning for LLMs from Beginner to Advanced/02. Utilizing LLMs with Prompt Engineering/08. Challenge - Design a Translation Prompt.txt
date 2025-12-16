@@ -1,0 +1,14 @@
+Challenge - Design a Translation Prompt
+Objective:
+Craft a tailored prompt for translating dialogues using the few-shot learning pattern. Your goal is to enable effective and context-aware translations of dialogues from the DialogSum dataset, which contains summaries of dialogues.
+
+Steps:
+Select dialogues: Choose three dialogues from the DialogSum dataset. Include the pre-existing summaries provided by the dataset as your baseline examples.
+Create few-shot learning prompt: Construct a prompt that integrates the three chosen dialogues with their corresponding summaries. This prompt will serve as a model to teach the AI how to approach translating new dialogues while preserving the context highlighted in the summaries.
+Specify the translation task: Clearly define the task within the prompt, stating that the objective is to translate the dialogue into another language, ensuring that the translation reflects the nuances and context captured in the English summary.
+Implement and test with code: Use your coding skills to implement the prompt in a script. Utilize a platform like Hugging Face with a suitable model to translate a new dialogue from the dataset. 
+Evaluate and iterate: Analyze the effectiveness of the translation. Does it accurately reflect the provided summaries in the new language? Refine your prompt based on the results to improve accuracy and context preservation.
+Challenge Guidelines:
+Ensure that the AI’s translations maintain the integrity and context of the original dialogues as much as possible.
+Your prompt structure should facilitate clear understanding by the AI.
+Use precise and detailed instructions within your prompt to guide the AI's output effectively.

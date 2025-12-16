@@ -1,0 +1,3 @@
+Generative AI with large language models
+Selecting transcript lines in this section will navigate to timestamp in the video
+- [Fred] Generative AI is transforming our digital world and redefining what machines can do. By learning from massive data sets, these models do more than analyze. They create. From writing poetry to developing code, their creative reach seems almost limitless. But what are large language models? How do they fit into the generative AI landscape? Whether you are new to AI, a writer exploring creative collaboration ideas, or simply an enthusiast, this course will help you understand and engage with the revolution that is transforming how we create, communicate, and think. Let's begin the journey together.

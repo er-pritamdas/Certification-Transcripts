@@ -1,0 +1,36 @@
+Podcast Feed Standards
+A reliable podcast feed is built on well-defined RSS standards. These resources cover the foundational requirements and modern extensions for ensuring your feed works everywhere.
+
+Apple Podcasts requirements – Lists Apple’s official requirements for podcast RSS feeds. Since Apple Podcasts is a major platform, adhering to these guidelines for tags and formatting is essential for compatibility.
+The Podcast namespace – The official specification for the "Podcasting 2.0" initiative. It defines modern RSS extensions for features like transcripts, funding links, and chapters, allowing for a richer listener experience.
+RSS 2.0 specification – The official RSS 2.0 specification from the RSS Advisory Board. Understanding the core structure of an RSS feed, items, and enclosures is fundamental.
+GitHub Actions Best Practices
+Writing effective and secure workflows is key. These guides cover official recommendations for security hardening, creating reusable components, and avoiding common mistakes.
+
+Security hardening for GitHub actions – GitHub’s official guide on securing your workflows. It covers critical topics like permission controls, secret management, and vetting third-party actions.
+Creating reusable workflows – Official documentation on how to create modular and reusable workflows. This is a best practice for reducing duplication and improving maintainability across your projects.
+OpenSSF Scorecard Action – An automated security tool from the Open Source Security Foundation that can be run as a GitHub Action to check your project for best practices and potential vulnerabilities.
+ GitHub Pages
+
+GitHub Pages makes it simple to host your static podcast RSS feed directly from a repository for free. These resources show you how to configure and automate deployment.
+
+About GitHub Pages – The official introduction to what GitHub Pages is, how it works, and common use cases.
+Configuring a publishing source – Shows you how to configure which branch and folder your site is built from, giving you full control over your project's structure.
+Deploy Pages Action – The official and recommended GitHub Action for automating deployments to GitHub Pages. It simplifies the build and deploy process into a few lines of YAML.
+YAML and Python
+Your workflow is defined in YAML, and Python is an excellent choice for scripting the RSS feed generation. Having reliable references for both is crucial for building and troubleshooting.
+
+Learn YAML in Y minutes – A popular, fast-paced tutorial for developers who want to quickly understand YAML syntax, data types, and structures.
+Python's xml.etree.ElementTree – The official Python documentation for working with XML. This module is built-in and perfect for programmatically creating the RSS feed file.
+PyYAML Documentation – Documentation for the most common Python library for parsing YAML files. This can be useful if your script needs to read configuration from a separate YAML file.
+Core Workflow Actions
+Some actions are so fundamental you'll see them in almost every workflow. Mastering these first will make your automation more powerful and efficient.
+
+Checkout – The most essential action. It checks out your repository's files onto the runner so your workflow can access your code and scripts.
+Setup Python – Configures a specific Python version on the runner. This ensures your scripts run in a consistent and predictable environment.
+Cache – Speeds up workflows by caching dependencies (like Python packages installed via pip) between runs, which can significantly reduce job execution time.
+Upload Artifact – Allows you to store files generated during a job, such as your final RSS feed. These artifacts can then be downloaded or passed to subsequent jobs for deployment.
+
+Previous
+
+Finish

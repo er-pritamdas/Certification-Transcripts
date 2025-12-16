@@ -1,0 +1,3 @@
+Using Copilot on Projects
+Selecting transcript lines in this section will navigate to timestamp in the video
+- Copilot is a paid service from GitHub that is changing the way code is written. Developers who use it report feeling 88% more productive and are 96% faster at repetitive tasks. So I want to take you through the process of solving a problem with Copilot so that you can get an idea of how it works and how it can make you a more effective developer. Now this is a hands-on advanced course for those who want to understand the technology and how it can help 'em in a practical way. So let's get started.

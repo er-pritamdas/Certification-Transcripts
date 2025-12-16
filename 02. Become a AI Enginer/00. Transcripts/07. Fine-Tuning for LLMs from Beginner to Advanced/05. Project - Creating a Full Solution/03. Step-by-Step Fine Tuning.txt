@@ -1,0 +1,81 @@
+Step-by-Step: Fine-Tuning the Sentiment Analysis Model
+Introduction:
+In this exercise, we'll fine-tune the DistilBERT model for sentiment analysis using the SST-2 dataset. We'll break down each step and explain the code snippets in detail to ensure you understand how to implement transfer learning using TFAutoModelForSequenceClassification.
+
+Steps:
+Load data:
+
+Download and preprocess the IMDb movie reviews dataset.
+from datasets import load_dataset
+
+dataset = load_dataset('stanfordnlp/sst2')
+Explanation: This code uses the load_dataset function from the datasets library to download the SST-2 dataset. The dataset is automatically split into training and testing sets.
+
+Initialize model:
+
+Load the pre-trained DistilBERT model and tokenizer.
+from transformers import TFAutoModelForSequenceClassification, AutoTokenizer
+
+model_name = "distilbert-base-uncased"
+tokenizer = AutoTokenizer.from_pretrained(model_name)
+model = TFAutoModelForSequenceClassification.from_pretrained(model_name, num_labels=2)
+Explanation:
+
+model_name specifies the pre-trained model we want to use, distilbert-base-uncased.
+AutoTokenizer is used to preprocess the text data, converting it into a format that the model can understand.
+TFAutoModelForSequenceClassification loads the DistilBERT model tailored for sequence classification tasks. num_labels=2 specifies that we have two output classes (positive and negative sentiment).
+Prepare data for training:
+
+Tokenize the dataset and create training and validation splits.
+def tokenize_function(examples):
+    return tokenizer(examples['sentence'], truncation=True, padding=True)
+
+tokenized_datasets = dataset.map(tokenize_function, batched=True)
+train_dataset = tokenized_datasets["train"].to_tf_dataset(
+   columns=["input_ids", "attention_mask"],
+   label_cols="label",
+   shuffle=True,
+   batch_size=64
+)
+
+validation_dataset = tokenized_datasets["validation"].to_tf_dataset(
+   columns=["input_ids", "attention_mask"],
+   label_cols="label",
+   shuffle=False,
+   batch_size=64
+)
+Explanation:
+
+tokenize_function applies the tokenizer to each text in the dataset, ensuring text is truncated to fit the model's input requirements and padded to the same length.
+dataset.map(tokenize_function, batched=True) applies this function to the entire dataset in batches for efficiency.
+Fine-tune the model:
+
+Compile and train the model.
+from tensorflow.keras.optimizers import Adam
+
+model.compile(
+   optimizer=tf.keras.optimizers.Adam(learning_rate=5e-5),
+   loss=tf.keras.losses.SparseCategoricalCrossentropy(from_logits=True),
+   metrics=tf.metrics.SparseCategoricalAccuracy(),
+)
+
+model.fit(train_dataset, epochs=3, validation_data=test_dataset)
+Explanation:
+
+Adam(learning_rate=5e-5) specifies the optimizer and learning rate for training.
+model.compile sets up the model with the Adam optimizer, a loss function suitable for classification, and sets accuracy as a metric to monitor.
+model.fit trains the model on the training dataset for three epochs and evaluates it on the test dataset after each epoch to monitor performance.
+Evaluate Performance:
+
+Assess the model's performance.
+loss, accuracy = model.evaluate(test_dataset)
+print(f"Test Accuracy: {accuracy:.2f}")
+Explanation:
+
+model.evaluate(test_dataset)calculates the loss and accuracy of the model on the test dataset.
+print(f"Test Accuracy: {accuracy:.2f}") outputs the accuracy, giving a clear metric of the model's performance on unseen data.
+
+Conclusion:
+By following these steps, you've successfully fine-tuned a DistilBERT model for sentiment analysis using transfer learning. This approach leverages pre-trained knowledge to adapt the model efficiently to specific tasks. This skill is essential for creating comprehensive NLP solutions that integrate sentiment analysis, translation, and Q&A capabilities.
+
+ 

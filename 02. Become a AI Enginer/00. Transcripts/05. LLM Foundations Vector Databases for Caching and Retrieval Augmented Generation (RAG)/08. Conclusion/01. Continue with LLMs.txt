@@ -1,0 +1,3 @@
+Continue with LLMs
+Selecting transcript lines in this section will navigate to timestamp in the video
+There is a lot you can learn and do with vector databases beyond this course. Explore other vector database products beyond Milvus to understand how they compare. Learn how tools like LangChain and LlamaIndex help in building applications with vector databases. Build a retrieval-augmented generation application for your organization with vector databases. Data and machine learning always intrigues me. I bet it intrigues you too. So let's keep exploring it and find better ways to move it and extract knowledge out of it.

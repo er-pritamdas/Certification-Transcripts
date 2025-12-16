@@ -1,0 +1,3 @@
+Summary
+Selecting transcript lines in this section will navigate to timestamp in the video
+- [Scott] That's been a look at the basics of running a Linux system. As I mentioned at the beginning of the course, be sure to take time to explore what you've learned. And explore the man pages for some of the more advanced options. And be sure to keep an eye out for later courses in this series. See you next time.

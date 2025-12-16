@@ -1,0 +1,18 @@
+Next Steps
+Now that you've learned the fundamentals of GitHub Project Management, these resources will help you go deeper. Explore these guides on popular methodologies, foundational PM concepts, and best practices for governance to become a more effective and organized project leader.
+
+Project Management Methodologies
+These resources explain the "why" behind the workflows you'll build. They cover the most popular frameworks for organizing software development.
+
+The Agile Manifesto – The original source for the values and principles that underpin modern software development. It provides the core philosophy behind frameworks like Scrum and Kanban.
+The Scrum Guide – The official, definitive guide to Scrum. It explains the roles (Product Owner, Scrum Master), events (Sprints, Daily Standups), and artifacts (Product Backlog) that define the framework.
+What is kanban? – A clear, practical explanation of the kanban method, which focuses on visualizing workflow, limiting work in progress (WIP), and maximizing efficiency. It’s a great starting point for understanding continuous delivery.
+Shape Up – A modern alternative to traditional sprints from the team at Basecamp. It introduces concepts like six-week cycles, appetite-based planning, and the "cool-down" period between cycles.
+Gantt Charts and Roadmaps – Another PMI resource that explains how Gantt charts visualize a project's schedule and dependencies. This is the core concept behind the Roadmap view in GitHub Projects.
+Project Governance and Security
+Managing a project involves more than just tasks; it requires controlling access, standardizing communication, and protecting information. These resources focus on security within the project management context.
+
+Managing access to your projects – The official guide to setting permissions for your projects. It covers the difference between making a project public or private and assigning roles like Read, Write, and Admin to collaborators.
+Using issue templates – Learn how to create templates to guide contributors when they create issues. This is key to getting structured bug reports and feature requests, preventing incomplete information and saving time.
+Managing discussions – If you use GitHub Discussions for project communication, this guide shows how to moderate comments, convert discussions into issues, and maintain a healthy environment.
+Limiting interactions in your repository – Explains how to temporarily restrict who can comment on or create issues in your repository. This is a powerful tool for managing disruptive activity or focusing communication during a critical period.

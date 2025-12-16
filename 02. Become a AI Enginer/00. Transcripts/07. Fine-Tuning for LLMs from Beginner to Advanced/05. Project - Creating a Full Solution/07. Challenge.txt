@@ -1,0 +1,25 @@
+Challenge: Fine-Tuning the Summarization Model
+Introduction:
+Ready for another challenge? This time, you'll fine-tune a summarization model using FLAN-T5 and the CNN/Daily Mail dataset, leveraging the efficiency of LoRA adapters. Summarization is a key NLP task, and this exercise will help you adapt a pre-trained model to generate concise summaries of long texts.
+
+Steps:
+1. Load data:
+
+Download and preprocess the CNN/Daily Mail dataset to prepare it for training.
+2. Initialize model:
+
+Load the pre-trained FLAN-t5 model and tokenizer from Hugging Face's Transformers library.
+3. Integrate LoRA adapters:
+
+Add LoRA adapters to the multi-head attention components of the model’s layers to enable efficient fine-tuning with limited data.
+4. Prepare data for training:
+
+Tokenize the dataset and create training and validation splits.
+5. Fine-tune the model:
+
+Train the FLAN-t5 model on the tokenized dataset, adjusting only the parameters of the LoRA adapters.
+6. Evaluate performance:
+
+Assess the model's performance using metrics such as ROUGE to ensure it generates accurate summaries.
+Conclusion:
+By completing this challenge, you've learned to fine-tune a summarization model using FLAN-t5 and LoRA, an essential component of a comprehensive NLP solution. This ties together with sentiment analysis, translation, and Q&A to create a robust system capable of understanding, interpreting, and responding to human language in diverse applications.

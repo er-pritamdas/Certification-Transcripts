@@ -1,0 +1,3 @@
+GenAIOps foundations
+Selecting transcript lines in this section will navigate to timestamp in the video
+- [Kumaran] Applications using generative AI are becoming increasingly popular. To build such applications in a systematic and efficient manner, we need GenAIOps. I will take you through an overview of the concepts and elements of GenAIOps. We will discuss the Gen AI application lifecycle and how it relates to DevOps and MLOps. We will then discuss the essential processes for building and deploying Gen AI applications. My name is Kumaran Ponnambalam. Let's get started with the concepts of Gen AI Ops.

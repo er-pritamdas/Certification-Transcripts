@@ -1,0 +1,21 @@
+Course coverage and prerequisites
+The objective of this course is to familiarize the learner with the distinct elements of GenAIOps and how to leverage them to build generative AI applications efficiently and effectively.
+
+The course covers the following topics:
+
+GenAIOps fundamentals and how it relates to DevOps and MLOps
+Evaluating and finetuning generative AI models
+Integrating generative AI models into the application development lifecycle
+Deploying and serving generative AI applications
+Monitoring and troubleshooting
+Ensuring safety and security of generative AI applications
+The course has the following prerequisites:
+
+Machine learning experience
+Familiarity with generative AI concepts like large language models, retrieval augmented generation, and AI agents
+DevOps and MLOps concepts
+Experience in building, deploying, and managing ML applications
+The course does not cover all the concepts of MLOps. It only focuses on the concepts specific to GenAIOps. The following courses are recommended if learners need a refresher on these concepts.
+
+MLOps Essentials: Model Development and Integration
+MLOps Essentials: Model Deployment and Monitoring

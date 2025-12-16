@@ -1,0 +1,95 @@
+Prompting Best Practices for Excel Copilot
+Copilot for Excel is designed to assist you, not replace you. It is a copilot, and you are still the pilot. The clearer your direction, the better the results. Copilot works especially well when your data is organized and easy to interpret. For example, converting your data into an Excel table gives it clean headers and consistent structure to work from. These best practices will help you write prompts that lead to accurate insights, clean formulas, and useful analysis without wasting time or chasing unexpected output.
+
+1. Start with a clear goal.
+Copilot performs best when you give it one specific task. Tell it exactly what you want rather than asking for broad, open-ended analysis.
+
+Good
+“Create a summary of total sales by category.”
+
+Bad
+“Analyze this data.”
+
+2. Describe the key columns.
+Even though Copilot can see the table, identifying the important fields helps it know what to focus on.
+
+Good
+“This table includes Date, Category, and Amount. Create a month-over-month comparison.”
+
+Bad
+“Compare these values.”
+
+3. Be explicit about the output.
+Copilot can return formulas, summaries, cleaned columns, or visuals. Tell it exactly which format you want.
+
+Good
+“Create a new column that calculates the discount percentage.”
+Good
+“Create a bar chart showing total sales by month.”
+
+Bad
+“Make this clearer.”
+
+4. Add constraints.
+Constraints help Copilot narrow the task and avoid assumptions.
+
+Good
+“Only include dates from the last 12 months.”
+Good
+“Group results by category and sort by total from highest to lowest.”
+
+Bad
+“Summarize everything.”
+
+5. Break work into steps.
+Large, multipart prompts overwhelm Copilot. You will get better results by building the task step by step.
+
+Step 1
+“Summarize total sales by month.”
+Step 2
+“Add a column for percent change from the previous month.”
+Step 3
+“Create a line chart from the summary.”
+
+Bad
+“Clean this, summarize it, calculate growth, and make a chart.”
+
+6. Use natural language.
+There is no special syntax. Clear, everyday language works best.
+
+Good
+“Clean the Date column so all dates are valid Excel dates.”
+
+Bad
+“Normalize all temporal values to a consistent structure.”
+
+7. Paste the thing you want revised.
+Copilot is much more accurate when you show it the formula or logic you want improved.
+
+Good
+“This formula breaks when the cell is blank. Update it so it handles blanks.”
+=IF(A2>B2,A2-B2,"")
+
+Bad
+“Fix my formula.”
+
+8. Review and iterate.
+You are still in control. Check Copilot’s output, confirm the logic, and follow up with adjustments.
+
+Good
+“This is close. Replace Category with Region and sort descending.”
+
+Bad
+“Try again.”
+
+9. Avoid sweeping prompts.
+Very broad prompts can cause Copilot to make wide-ranging changes you did not intend.
+
+Good
+“Clean the Product column by removing extra spaces.”
+
+Bad
+“Clean this whole sheet.”
+
+10. Lead with your expertise.
+Copilot speeds up the work, but you still choose the comparisons, timeframes, and story. Your understanding of the data guides Copilot, not the other way around.

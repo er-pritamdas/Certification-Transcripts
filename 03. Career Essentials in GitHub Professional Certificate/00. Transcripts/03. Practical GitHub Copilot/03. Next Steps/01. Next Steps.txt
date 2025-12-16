@@ -1,0 +1,3 @@
+What's next
+Selecting transcript lines in this section will navigate to timestamp in the video
+- Hey, it's Ray again. I hope you enjoyed the course and realize what a game-changer this is for developers. AI-assisted coding will be helping to create the next great app Trust me, having experience with the tools is going to put you ahead of the game. Now, if you work on a project using Copilot, I'd love to know about it, so post about it on LinkedIn and use the #PoweredbyLIL, and let us know what you think.
